@@ -2,7 +2,7 @@
 
 Typst-Paket für wissenschaftliche Arbeiten an der Provadis Hochschule (WAB, wissenschaftlicher Kurzbericht, Bachelor- und Masterarbeit) nach den *Formalen Anforderungen an WAB/Kurzberichte, Bachelorarbeiten und Masterarbeiten* (SoSe 2023).
 
-Für eine neue Arbeit [provadis-typst-example](https://github.com/r0binius/provadis-typst-example) verwenden: Es enthält das Paket bereits unter `provadis/`. Dieses Repository dient der Entwicklung des Pakets; `./check.sh` kompiliert alle Tests.
+Für eine neue Arbeit [provadis-typst-example](https://github.com/r0binius/provadis-typst-example) verwenden: Es bindet dieses Paket als Submodule unter `provadis/` ein. Änderungen hier vor dem Push am Beispiel prüfen.
 
 ```text
 lib.typ               exportiert thesis, ptable, flow, gls, glspl
@@ -12,7 +12,6 @@ src/title-page.typ    Deckblatt
 src/lists.typ         Glossar, Abkürzungs- und KI-Verzeichnis
 src/helpers.typ       ptable, flow
 src/strings.typ       Texte de/en, Ehrenwörtliche Erklärung
-tests/                Sortierung, mehrseitige Tabelle, Gesamtdokument de/en
 ```
 
 ## Parameter von `thesis`

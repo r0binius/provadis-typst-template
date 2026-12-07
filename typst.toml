@@ -1,0 +1,11 @@
+[package]
+name = "provadis"
+version = "0.1.0"
+entrypoint = "lib.typ"
+compiler = "0.13.0"
+description = "Vorlage für WAB, Kurzberichte, Bachelor- und Masterarbeiten an der Provadis Hochschule."
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

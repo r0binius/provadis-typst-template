@@ -11,11 +11,10 @@
   numbering: none,
 )[
   #set par(justify: false, leading: leading, spacing: leading)
-  // Titel, Grad und Fachbereich 1,5-zeilig (21,6 pt Zeilenabstand) wie in LaTeX
+  // Titel, Grad und Fachbereich 1,5-zeilig (21,6 pt Zeilenabstand)
   #let wide(body) = { set par(leading: 13.66pt); body }
   #move(dx: -5mm, block(width: 35%, m.logo))
-  // Abstände: LaTeX-Werte (15/10/30/15 mm) + gemessene Korrektur, damit
-  // das Deckblatt deckungsgleich mit der LaTeX-Vorlage ist
+  // Abstände 15/10/30/15 mm, feinjustiert
   #v(15mm + 2.9pt)
   #align(center)[
     #m.type

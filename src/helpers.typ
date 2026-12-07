@@ -11,13 +11,13 @@
 
 /// Tabelle im Provadis-Stil. Kopfzeile wird bei Seitenumbrüchen wiederholt,
 /// unten steht „Fortsetzung auf der nächsten Seite“ auf jeder Seite außer der
-/// letzten (Ersatz für xltabular).
+/// letzten.
 ///   columns: Spaltenbreiten, z. B. (1cm, 3.5cm, 1fr)
 ///   header:  Array mit Spaltenüberschriften
 ///   style:   "grid"     – Gitterlinien, farbige fette Kopfzeile (Verzeichnisse)
 ///            "booktabs" – nur Linien oben, unter der Kopfzeile und unten, ohne
-///                         Außenabstand, einzeilig (wie die Tabellen im Text der
-///                         LaTeX-WAB). Gruppen trennen: table.hline() zwischen Zellen
+///                         Außenabstand, einzeilig (für Tabellen im Text).
+///                         Gruppen trennen: table.hline() zwischen Zellen
 ///   size:    Schriftgröße; Standard 10 pt wie Fußnoten
 ///   fill:    Farbe der Kopfzeile (nur grid)
 /// Zellen einzeilig mit halbem Grundabstand als Innenabstand
@@ -52,7 +52,7 @@
     table(
       columns: columns,
       stroke: none,
-      // außen kein Abstand (LaTeX @{...}@{})
+      // außen kein Abstand, bündig mit dem Text
       inset: (x, y) => (
         left: if x == 0 { 0pt } else { inset },
         right: if x == ncols - 1 { 0pt } else { inset },
@@ -68,8 +68,7 @@
   context [#metadata(("provadis-ptable-end", id.get()))]
 }
 
-/// Einfaches Flussdiagramm aus Kästen mit Pfeilen (Ersatz für die
-/// TikZ-Diagramme der LaTeX-Vorlage): flow[A][B][C]
+/// Einfaches Flussdiagramm aus Kästen mit Pfeilen: flow[A][B][C]
 #let flow(gap: 0.9cm, ..items) = {
   let arrow = box(width: gap, {
     set align(horizon)

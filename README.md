@@ -1,29 +1,18 @@
-# provadis – Typst-Vorlage für die Provadis Hochschule
+# provadis
 
-Typst-Paket für wissenschaftliche Arbeiten an der **Provadis Hochschule** (WAB, wissenschaftlicher Kurzbericht, Bachelor- und Masterarbeit). Layout und Aufbau folgen der LaTeX-Vorlage `provadis-thesis.cls` und den *Formalen Anforderungen an WAB/Kurzberichte, Bachelorarbeiten und Masterarbeiten* (Stand SoSe 2023).
+Typst-Paket für wissenschaftliche Arbeiten an der Provadis Hochschule (WAB, wissenschaftlicher Kurzbericht, Bachelor- und Masterarbeit) nach den *Formalen Anforderungen an WAB/Kurzberichte, Bachelorarbeiten und Masterarbeiten* (SoSe 2023).
 
-## Benutzung
-
-Nichts installieren: Lade das Beispiel [provadis-typst-example](https://github.com/r0binius/provadis-typst-example) herunter (grüner Knopf „Code“ → „Download ZIP“) und schreib deine Arbeit darin. Das Paket liegt dort im Ordner `provadis/` bei, eine Anleitung steht in der README des Beispiels.
-
-Dieses Repository ist nur für die Weiterentwicklung des Pakets. Eine neue Version kommt ins Beispiel, indem man dort den Ordner `provadis/` durch `lib.typ`, `typst.toml`, `src/` und `assets/` von hier ersetzt.
-
-## Aufbau
+Für eine neue Arbeit [provadis-typst-example](https://github.com/r0binius/provadis-typst-example) verwenden: Es enthält das Paket bereits unter `provadis/`. Dieses Repository dient der Entwicklung des Pakets; `./check.sh` kompiliert alle Tests.
 
 ```text
-provadis-typst-template/
-├── typst.toml
-├── lib.typ               # exportiert thesis, ptable, flow, gls, glspl
-├── src/
-│   ├── thesis.typ        # Satzregeln + Reihenfolge der Dokumentteile
-│   ├── layout.typ        # Kopfzeile, Seitenzählung, phase(), section()
-│   ├── title-page.typ    # Deckblatt
-│   ├── lists.typ         # Glossar, Abkürzungs- (glossarium) und KI-Verzeichnis aus Daten
-│   ├── helpers.typ       # ptable, flow
-│   └── strings.typ       # Texte en/de, Ehrenwörtliche Erklärung
-├── assets/provadis-logo.png
-├── tests/                # Typst-Tests (Sortierung, mehrseitige Tabelle, Gesamtdokument de/en)
-└── check.sh              # nach jeder Änderung: alle Tests kompilieren
+lib.typ               exportiert thesis, ptable, flow, gls, glspl
+src/thesis.typ        Satzregeln, Reihenfolge der Dokumentteile
+src/layout.typ        Grundwerte für Größen und Abstände, Kopfzeile, Seitenzählung
+src/title-page.typ    Deckblatt
+src/lists.typ         Glossar, Abkürzungs- und KI-Verzeichnis
+src/helpers.typ       ptable, flow
+src/strings.typ       Texte de/en, Ehrenwörtliche Erklärung
+tests/                Sortierung, mehrseitige Tabelle, Gesamtdokument de/en
 ```
 
 ## Parameter von `thesis`
@@ -54,10 +43,10 @@ Deckblatt → Sperrvermerk → Inhalts-, Abbildungsverzeichnis → Glossar → T
 ## Hilfsfunktionen für Kapitel
 
 ```typst
-#import "../provadis/lib.typ": ptable, flow // aus einem Kapitel in chapters/
+#import "../provadis/lib.typ": ptable, flow
 
-// Tabelle mit blauer Kopfzeile, die auf Folgeseiten wiederholt wird; bricht sie um,
-// steht unten „Fortsetzung auf der nächsten Seite“. Optional: fill: (Kopfzeilenfarbe), size: (Standard 10 pt)
+// Gitter mit farbiger Kopfzeile, die bei Seitenumbrüchen wiederholt wird,
+// darunter „Fortsetzung auf der nächsten Seite“. Optional: fill, size (Standard 10 pt)
 #figure(
   ptable(columns: (1cm, 3.5cm, 1fr), header: ([ID], [Requirement], [Description]),
     [F1], [Environment retrieval], [Provide the available environments.],
@@ -65,8 +54,7 @@ Deckblatt → Sperrvermerk → Inhalts-, Abbildungsverzeichnis → Glossar → T
   caption: [Functional requirements (own representation).],
 ) <tab:functional>
 
-// Tabelle im Text wie in der LaTeX-WAB: nur Linien oben/unter Kopf/unten,
-// Gruppen mit table.hline() trennen
+// Nur Linien oben, unter der Kopfzeile und unten; Gruppen mit table.hline()
 #figure(
   ptable(style: "booktabs", columns: (auto, auto, 1fr), header: ([ID], [Hyp.], [Defect]),
     [D1], [H1], [Missing element],
@@ -78,36 +66,34 @@ Deckblatt → Sperrvermerk → Inhalts-, Abbildungsverzeichnis → Glossar → T
 
 // Kästen mit Pfeilen
 #figure(flow[Flutter Web][FastAPI Backend][PostgreSQL], caption: [...])
-// Enthält ein Kasten `Code`, sonst zählt Typst die Abbildung als Codeausschnitt:
+// Mit Code in einem Kasten ist kind: image nötig, sonst zählt sie als Codeausschnitt
 #figure(flow[Frontend][`GET /links`], kind: image, caption: [...])
 
-// Codeausschnitt -> „Codeausschnitt 4.1“, eigenes Codeverzeichnis
+// Codeausschnitt, erscheint im Codeverzeichnis
 #figure(```python
 def hello(): ...
 ```, caption: [...]) <lst:hello>
 ```
 
-Abkürzungen (Paket [glossarium](https://typst.app/universe/package/glossarium)): `@api` ergibt beim ersten Mal „Application Programming Interface (API)“, danach „API“, jeweils mit Link ins Verzeichnis. Mehrzahl mit `#glspl("api")`, Langform erzwingen mit `#gls("api", first: true)`. `gls` und `glspl` aus `provadis/lib.typ` importieren.
+Abkürzungen über [glossarium](https://typst.app/universe/package/glossarium): `@api` ergibt beim ersten Mal „Application Programming Interface (API)“, danach „API“. Mehrzahl `#glspl("api")`, Langform `#gls("api", first: true)`.
 
-Zitieren: `@fielding_architectural_2000[p. 14]`. Querverweise: `@tab:functional`.
-
-## Was die Vorlage umsetzt (Anforderungen 3.2)
+## Umgesetzte Anforderungen (3.2)
 
 - A4, Ränder links/oben 3 cm, rechts/unten 2 cm
 - Times New Roman 12 pt, Kapitelüberschriften 14 pt, Fußnoten 10 pt (Tabellen, Diagramme, Codeblöcke und Algorithmen ebenfalls 10 pt, Beschriftungen 12 pt)
 - Blocksatz, automatische Silbentrennung, 1,5-facher Zeilenabstand
 - Seitenzahlen: Deckblatt ohne, Vorspann `i, ii, …`, Text `1, 2, …`, Nachspann `I, II, …`
-- Kopfzeile mit Kapitelname und Seitenzahl, wie in der LaTeX-Vorlage. Die Anforderungen *empfehlen* die Seitenzahl in der Fußzeile; das ist eine Empfehlung, keine Pflicht.
+- Kopfzeile mit Kapitelname und Seitenzahl (die Fußzeile ist nur empfohlen)
 - Deckblatt mit allen Pflichtangaben
 - Glossar und Abkürzungen alphabetisch sortiert
 - KI-Verzeichnis ist immer vorhanden; ohne Einträge steht dort „Es wurde keine KI verwendet.“
 - Ehrenwörtliche Erklärung im vorgeschriebenen Wortlaut mit Ort und Datum
 
-## Einheitliche Abstände
+## Abstände
 
-Alle Abstände leiten sich aus den Grundwerten in `src/layout.typ` ab: Zeilenabstand 1,5 Zeilen, Grundabstand 12 pt (unter Überschriften, halb als Zelleninnenabstand), Absatzabstand = Zeilenhöhe + Grundabstand (zwischen Absätzen, Listen, Zitaten, Tabellen, Abbildungen, Literatureinträgen; doppelt vor Kapiteln), Einzug 24 pt (Zitate, Begriffslisten). Aufbau und Verzeichnisse folgen der LaTeX-Vorlage `provadis-thesis.cls`, wo die Anforderungen nichts vorschreiben.
+Alle Abstände leiten sich aus den Grundwerten in `src/layout.typ` ab: Zeilenabstand 1,5 Zeilen, Grundabstand 12 pt (unter Überschriften, halb als Zelleninnenabstand), Absatzabstand = Zeilenhöhe + Grundabstand (zwischen Absätzen, Listen, Zitaten, Tabellen, Abbildungen, Literatureinträgen; doppelt vor Kapiteln), Einzug 24 pt (Zitate, Begriffslisten).
 
-## Was du selbst beachten musst
+## Nicht durch die Vorlage abgedeckt
 
 - **Umfang** (ohne Deckblatt/Verzeichnisse): Praxisbericht 11 (10–12) Seiten, Bachelorarbeit 35 (30–40), Masterarbeit 80 (70–90).
 - **Zitieren:** IEEE ist zulässig, die **Seitenangabe ist Pflicht** → `@key[p. 14]`. Bevorzugt ist Harvard in Fußnoten („Vgl. Weber (2020), S. 8.“).

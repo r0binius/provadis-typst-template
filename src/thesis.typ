@@ -1,8 +1,7 @@
 // Hauptfunktion: Satzregeln und Aufbau des Gesamtdokuments.
 //
-// Typst-Portierung von provadis-thesis.cls (Marlon Spangenberg, Linus Jahn,
-// überarbeitet von Robin Adamietz), ergänzt um die „Formalen Anforderungen an
-// WAB/Kurzberichte, Bachelorarbeiten und Masterarbeiten“ (SoSe 2023).
+// Umsetzung der „Formalen Anforderungen an WAB/Kurzberichte, Bachelorarbeiten
+// und Masterarbeiten“ (SoSe 2023).
 
 #import "strings.typ": strings, declaration-text
 #import "layout.typ": header, leading, tight, gap, spacing, indent, size, phase, section
@@ -67,7 +66,7 @@
     margin: (left: 3cm, right: 2cm, top: 3cm, bottom: 2cm),
     header: header,
     header-ascent: spacing,
-    footer: none, // Seitenzahl steht wie in der LaTeX-Vorlage in der Kopfzeile
+    footer: none, // Seitenzahl steht in der Kopfzeile
   )
 
   // --- Typografie: Times New Roman 12 pt, Blocksatz, Silbentrennung, 1,5-zeilig
@@ -87,7 +86,7 @@
 
   // --- Überschriften (14 pt Kapitel, 12 pt darunter), einzeilig gesetzt.
   // Kapitel mit doppeltem Absatzabstand davor, alle mit Grundabstand danach.
-  // Nummernbreiten wie provadis-thesis.cls (aus der Word-Vorlage)
+  // Feste Nummernbreiten je Ebene, damit die Titel bündig stehen
   show heading: set text(size: size.body, weight: "bold")
   show heading: set block(above: spacing, below: gap)
   show heading: set par(justify: false, leading: tight)
@@ -133,7 +132,7 @@
   if std.type(abbreviations) == array { register-glossary(abbreviations) }
 
   // --- Verzeichnisse
-  // Einträge wie tocloft in der LaTeX-Vorlage: Einzug 0 / 1,5 / 3,8 em,
+  // Einträge: Einzug 0 / 1,5 / 3,8 em,
   // Nummernbreite 1,5 / 2,3 / 3,2 em, Abbildungen/Tabellen mit 2,9 cm breiter
   // Nummernspalte, Seitenzahl rechtsbündig in 1,55 em. Einträge mit
   // Grundabstand, Kapitel fett mit Absatzabstand davor

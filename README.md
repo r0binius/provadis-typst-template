@@ -2,28 +2,11 @@
 
 Typst-Paket für wissenschaftliche Arbeiten an der **Provadis Hochschule** (WAB, wissenschaftlicher Kurzbericht, Bachelor- und Masterarbeit). Layout und Aufbau folgen der LaTeX-Vorlage `provadis-thesis.cls` und den *Formalen Anforderungen an WAB/Kurzberichte, Bachelorarbeiten und Masterarbeiten* (Stand SoSe 2023).
 
-## Installation (einmalig)
+## Benutzung
 
-Das Paket wird als lokales Typst-Paket verlinkt. Änderungen an diesem Ordner wirken danach sofort in allen Arbeiten.
+Nichts installieren: Lade das Beispiel [provadis-typst-example](https://github.com/r0binius/provadis-typst-example) herunter (grüner Knopf „Code“ → „Download ZIP“) und schreib deine Arbeit darin. Das Paket liegt dort im Ordner `provadis/` bei, eine Anleitung steht in der README des Beispiels.
 
-```bash
-brew install typst
-mkdir -p ~/Library/Application\ Support/typst/packages/local/provadis
-git clone git@github.com:r0binius/provadis-typst-template.git
-ln -s "$PWD/provadis-typst-template" ~/Library/Application\ Support/typst/packages/local/provadis/0.1.0
-```
-
-Unter Linux liegt der Paketordner in `~/.local/share/typst/packages/local/`, unter Windows in `%APPDATA%\typst\packages\local\`.
-
-## Neue Arbeit anlegen
-
-Ein vollständiges Beispiel mit allen Teilen der Vorlage: [provadis-typst-example](https://github.com/r0binius/provadis-typst-example).
-
-```bash
-typst init @local/provadis:0.1.0 meine-arbeit
-cd meine-arbeit
-typst watch main.typ
-```
+Dieses Repository ist nur für die Weiterentwicklung des Pakets. Eine neue Version kommt ins Beispiel, indem man dort den Ordner `provadis/` durch `lib.typ`, `typst.toml`, `src/` und `assets/` von hier ersetzt.
 
 ## Aufbau
 
@@ -39,9 +22,8 @@ provadis-typst-template/
 │   ├── helpers.typ       # ptable, flow
 │   └── strings.typ       # Texte en/de, Ehrenwörtliche Erklärung
 ├── assets/provadis-logo.png
-├── tests/                # Typst-Tests (assert, mehrseitige Tabelle)
-├── check.sh              # nach jeder Änderung: Tests und Vorlage (de/en) kompilieren
-└── template/             # Vorlage für typst init
+├── tests/                # Typst-Tests (Sortierung, mehrseitige Tabelle, Gesamtdokument de/en)
+└── check.sh              # nach jeder Änderung: alle Tests kompilieren
 ```
 
 ## Parameter von `thesis`
@@ -72,7 +54,7 @@ Deckblatt → Sperrvermerk → Inhalts-, Abbildungsverzeichnis → Glossar → T
 ## Hilfsfunktionen für Kapitel
 
 ```typst
-#import "@local/provadis:0.1.0": ptable, flow
+#import "../provadis/lib.typ": ptable, flow // aus einem Kapitel in chapters/
 
 // Tabelle mit blauer Kopfzeile, die auf Folgeseiten wiederholt wird; bricht sie um,
 // steht unten „Fortsetzung auf der nächsten Seite“. Optional: fill: (Kopfzeilenfarbe), size: (Standard 10 pt)
@@ -105,7 +87,7 @@ def hello(): ...
 ```, caption: [...]) <lst:hello>
 ```
 
-Abkürzungen (Paket [glossarium](https://typst.app/universe/package/glossarium)): `@api` ergibt beim ersten Mal „Application Programming Interface (API)“, danach „API“, jeweils mit Link ins Verzeichnis. Mehrzahl mit `#glspl("api")`, Langform erzwingen mit `#gls("api", first: true)`. `gls` und `glspl` aus `@local/provadis:0.1.0` importieren.
+Abkürzungen (Paket [glossarium](https://typst.app/universe/package/glossarium)): `@api` ergibt beim ersten Mal „Application Programming Interface (API)“, danach „API“, jeweils mit Link ins Verzeichnis. Mehrzahl mit `#glspl("api")`, Langform erzwingen mit `#gls("api", first: true)`. `gls` und `glspl` aus `provadis/lib.typ` importieren.
 
 Zitieren: `@fielding_architectural_2000[p. 14]`. Querverweise: `@tab:functional`.
 

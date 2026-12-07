@@ -42,6 +42,7 @@
 #let ai-directory(rows, note, columns, no-ai) = {
   if rows == none or rows == () { return no-ai }
   if type(rows) != array { return { rows; parbreak(); note } }
+  assert(rows.all(r => type(r) == array and r.len() == 3), message: "ai-directory: jede Zeile braucht 3 Zellen ([System Nr.], [Prompt], [Verwendung])")
   ptable(
     columns: (4.35cm, 1fr, 2.9cm),
     header: columns,

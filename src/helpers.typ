@@ -1,9 +1,7 @@
 // Hilfsfunktionen für den Inhalt der Kapitel.
 
 #import "layout.typ"
-
-/// Linienstärke für Tabellen und Diagramme
-#let rule = 0.4pt
+#import "layout.typ": rule
 
 #let header-blue = rgb("#D9EAF7")
 

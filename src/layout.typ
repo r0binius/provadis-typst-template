@@ -23,6 +23,9 @@
 /// Einzug von Blockzitaten und Begriffslisten
 #let indent = 2 * size.body
 
+/// Linienstärke für Tabellen, Diagramme, Beschriftungen, Kopfzeile
+#let rule = 0.4pt
+
 /// Kopfzeile: aktueller Kapitelname links, Seitenzahl rechts, Linie darunter
 #let header = context {
   let page-no = here().page()
@@ -31,7 +34,7 @@
   set text(style: "italic")
   block(
     width: 100%,
-    stroke: (bottom: 0.4pt),
+    stroke: (bottom: rule),
     inset: (bottom: gap / 2),
     grid(
       columns: (1fr, auto),

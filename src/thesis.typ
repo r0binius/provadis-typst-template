@@ -4,7 +4,7 @@
 // und Masterarbeiten“ (SoSe 2023).
 
 #import "strings.typ": strings, declaration-text
-#import "layout.typ": header, leading, tight, gap, spacing, indent, size, phase, section
+#import "layout.typ": header, leading, tight, gap, spacing, indent, size, rule, phase, section
 #import "title-page.typ": title-page
 #import "lists.typ"
 // Einzige Stelle mit der glossarium-Version; lib.typ exportiert gls/glspl von hier
@@ -101,7 +101,10 @@
   show heading.where(level: 1): set text(size: size.chapter)
   show heading.where(level: 1): set block(above: 2 * spacing)
   show heading.where(level: 1): it => {
-    for kind in (image, table, raw) { counter(figure.where(kind: kind)).update(0) }
+    // alle Arten, auch eigene (z. B. Algorithmen); glossariums Einträge nicht
+    context for kind in query(figure).map(f => f.kind).dedup().filter(k => k != "glossarium_entry") {
+      counter(figure.where(kind: kind)).update(0)
+    }
     it
   }
   show heading.where(level: 4): set text(weight: "regular", style: "italic")
@@ -121,9 +124,9 @@
     set text(size: size.body) // auch wenn der Inhalt (z. B. Algorithmus) kleiner gesetzt ist
     set par(justify: false, leading: tight, spacing: gap / 2)
     set block(spacing: gap / 2)
-    line(length: 100%, stroke: 0.4pt)
+    line(length: 100%, stroke: rule)
     [#it.supplement #context it.counter.display(it.numbering) #emph(it.body)]
-    line(length: 100%, stroke: 0.4pt)
+    line(length: 100%, stroke: rule)
   })
 
   // --- Abkürzungen: @key im Text. Muss nach den figure-Regeln stehen, sonst
@@ -212,7 +215,7 @@
       [#declaration.place, #declaration.date]
       // Platz für die Unterschrift über der Linie
       block(height: 2 * spacing, width: 100%, align(bottom, declaration.signature))
-      stack(spacing: gap / 2, line(length: 7cm, stroke: 0.4pt), student.name)
+      stack(spacing: gap / 2, line(length: 7cm, stroke: rule), student.name)
     })
   })
 }
